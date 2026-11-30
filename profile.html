@@ -106,6 +106,7 @@ html,body{overflow-x:clip}
 .shot{margin:0;display:flex;flex-direction:column;gap:12px}.shot img{width:100%;display:block;border-radius:18px;box-shadow:0 30px 60px -34px rgba(0,0,0,.55);border:1px solid var(--line)}
 .shot figcaption{font-size:14px;line-height:1.5;color:var(--muted)}
 .duo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.duo2 .shot img{aspect-ratio:4/3;object-fit:cover;object-position:top}
 .withphone{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:16px;align-items:center}
 .withphone .ph img{border-radius:26px;border:5px solid #0d0d0f;aspect-ratio:390/820;object-fit:cover;object-position:top}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -118,6 +119,7 @@ html,body{overflow-x:clip}
 .ba2 .tag{margin-bottom:8px;display:inline-block}
 @media (max-width:900px){.duo2,.trio,.withphone{grid-template-columns:1fr}.prin{grid-template-columns:1fr 1fr}.withphone .ph{max-width:260px}}
 
+@media (max-width:900px){.gsec{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Brand: Q mark + palette ---------- */
 .qlogo{overflow:visible;flex:none;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .qlogo .lg{transform-box:view-box;transform-origin:50% 50%}
