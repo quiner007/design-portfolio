@@ -417,11 +417,11 @@ class Component extends DCLogic {
   pageBase() {
     const B = (id) => 'assets/' + id + (window.__EXT[id]||'');
     const steps = [
-      { n: '01', t: 'Designed the core loop', p: ['Calm and clear: sail the sea, find islands, explore them for map pieces, NPCs and lore, light the lighthouses, then return to your boat and do it again. Each step feeds the next, so progress always feels like yours.'], img: B('a9b9f01c2bea1f633e85e1bfe002c660'), alt: 'Core loop: sail, find islands, explore, return to boat', cap: 'The core loop' },
+      { n: '01', t: 'Designed the core loop', p: ['Simple on purpose: sail the sea, find islands, explore them for map pieces, NPCs and lore, light the lighthouses, then return to your boat and do it again. Each step feeds the next, so progress always feels like yours.'], img: B('a9b9f01c2bea1f633e85e1bfe002c660'), alt: 'Core loop: sail, find islands, explore, return to boat', cap: 'The core loop' },
       { n: '02', t: 'Built the world and its fog', p: ['Four regions, each built around a lighthouse ringed by islands that hold the key items to unlock it. Lighting a lighthouse lifts that region’s fog and opens the way onward. The deeper you sail, the heavier the storms.'], img: B('6f9fe3d6718ae9c1f15e2c3f3cb97858'), alt: 'World map of four regions, each with a lighthouse ringed by islands', cap: 'The world' },
       { n: '03', t: 'Mapped how players read the sea', p: ['Fog blocks progress until you’ve gathered a region’s star maps. NPC islands are where you meet and help three characters. And the lighthouse beam is the one signifier that always points to where you go next.'], img: B('eba357362c10f34d2bee66ce6adf9853'), alt: 'Annotated navigation diagram of the ship, fog, NPC islands and lighthouse light', cap: 'Player navigation' },
       { n: '04', t: 'Designed the storms + conversations', p: ['Storms gate the world: light storms you can explore for key items, heavy storms you can only cross with the right star map. Conversations are the reward. NPCs hand you those star maps, and helping them matters as much as lighting the next lighthouse.'], img: B('a80f95f37f7e2a415d6af0524fc1319c'), alt: 'Diagram of conversations giving star maps and light versus heavy storms', cap: 'Storms + conversations' },
-      { n: '05', t: 'Tied the whole flow to the theme', p: ['Being lost is purposeful. You’re meant to feel adrift, because we all are sometimes, and finding your way happens through empathy: listening to other sailors, helping them, and clearing your own fog one star map at a time.'], img: B('051e7cda8f3d7eea789611c72cc88c5e'), alt: 'User flow: spawn, explore islands, help NPCs, clear the fog, next section', cap: 'User flow' }
+      { n: '05', t: 'Tied the whole flow to the theme', p: ['Being lost is on purpose. You’re meant to feel adrift, and you find your way by listening to other sailors, helping them, and clearing your own fog one star map at a time.'], img: B('051e7cda8f3d7eea789611c72cc88c5e'), alt: 'User flow: spawn, explore islands, help NPCs, clear the fog, next section', cap: 'User flow' }
     ];
     return {
       back: 'index.html#work',
@@ -446,16 +446,16 @@ class Component extends DCLogic {
       roleP: ['I designed the sailing feel, the dialog and progression, the systems, and how regions, map fragments and lighthouses fit into one journey. I set the art direction with a mood board, produced the project, and drew some of the character pixel art and island design.', 'It was the two of us, me and engineer Kobe Riddle, building in GameMaker for an alternative game development course at the University of Utah, at the same time as Eldritch Confection.'],
       stats: [{ v: '2 mo', k: 'Built start to finish' }, { v: '2', k: 'Person team' }, { v: '4', k: 'Regions, each with a lighthouse' }],
       probH: 'A quiet, hopeful story with two people and no time',
-      probP: ['With a team of two, a two-month deadline and a second game running in parallel, the hard part wasn’t building a sailing game. It was making players feel something with it. A game about calm and care can’t play fiddly or frustrating.', 'So every system had to stay small, legible and true to that feeling.'],
+      probP: ['With a team of two, a two-month deadline and a second game running in parallel, building a sailing game was the easy part. Making players feel something with it was harder. A game about kindness can’t play fiddly or frustrating.', 'So every system had to stay small, legible and true to that feeling.'],
       goals: [
         { n: '01', t: 'Make the theme felt', d: '“Help each other through the dark” in play, not just text.' },
-        { n: '02', t: 'Keep sailing calm', d: 'Controls, fog and signposting that feel meditative, never fiddly.' },
+        { n: '02', t: 'Keep sailing easy', d: 'Controls, fog and signposting that feel meditative, never fiddly.' },
         { n: '03', t: 'Give every crossing shape', d: 'Regions, star maps, storms and lighthouses that structure the journey.' },
         { n: '04', t: 'Actually finish it', d: 'Complete in two months, next to a second project.' }
       ],
       procH: 'Designing a whole world, one system at a time',
       steps: steps.map((s, i) => Object.assign({ dir: i % 2 ? 'row-reverse' : 'row' }, s)),
-      quote: 'Being lost is the point. You find your way the way you do in real life: one light, one conversation at a time.',
+      quote: 'Being lost is the point. You find your way one lighthouse and one conversation at a time.',
       outP: ['My Brother’s Lightkeeper shipped free on itch.io: a complete, four-region game made by two people in GameMaker.', 'What I took from it: I can own an entire game, narrative, systems, art direction, production and some of the art, and still keep it small enough to finish. Making it next to Eldritch taught me how to protect scope when time and hands are scarce.'],
       nextHref: 'futura.html', nextLabel: 'Next: Project Futura'
     };
