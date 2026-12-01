@@ -9,7 +9,8 @@
 <meta property="og:description" content="Quin Richards resume.">
 <meta property="og:image" content="assets/0f172df78bd08b3962814cffe69580f5.jpg">
 <meta name="theme-color" content="#0d1a13">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230d1a13'/%3E%3Cpath d='M12 3 13.6 10.4 21 12 13.6 13.6 12 21 10.4 13.6 3 12 10.4 10.4Z' fill='%23f5c842'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/q-logo.svg">
+<link rel="apple-touch-icon" href="assets/q-logo-touch.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..800&amp;family=Barlow+Condensed:ital,wght@1,700;1,800&amp;display=swap" rel="stylesheet">
 <style>
@@ -30,7 +31,7 @@ html,body{overflow-x:clip}
 .qlogo .lg{transform-box:view-box;transform-origin:50% 50%}
 a:hover>.qlogo,.hq:hover .qlogo,a:focus-visible>.qlogo,.hq:focus-visible .qlogo{transform:scale(1.07)}
 a:active>.qlogo,.hq:active .qlogo{transform:scale(.95);transition-duration:.15s}
-.hq{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hq,a:has(>.qlogo){cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hq:focus-visible{outline:3px solid #F5AD0B;outline-offset:8px;border-radius:24px}
 .qhint{position:absolute;left:50%;bottom:-6px;translate:-50% 0;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted);opacity:0;transition:opacity .4s}
 .hq:hover .qhint,.hq:focus-visible .qhint{opacity:1}
@@ -45,7 +46,7 @@ nav[aria-label^="Read this case study"]::-webkit-scrollbar{display:none}
 nav[aria-label^="Read this case study"]>span:first-child{display:none}
 nav[aria-label^="Read this case study"] .mx-btn{min-height:40px!important;padding:0 14px!important;font-size:13px!important}
 nav[aria-label^="Read this case study"] .mx-btn:last-child{margin-right:40px}}
-@media (max-width:600px){header[style]{padding:12px 16px 6px!important;row-gap:4px!important}header nav{width:100%;justify-content:space-between;gap:0!important;flex-wrap:nowrap!important}header .mx-nl{padding:0 6px!important;letter-spacing:.1em!important;font-size:12px!important}header nav .mx-btn{padding:0 14px!important;margin-left:0!important;font-size:12px!important;letter-spacing:.08em!important}[aria-label^="Music player"] button[aria-label$="song"]{display:none!important}[aria-label^="Music player"]{padding:5px!important;gap:6px!important}}
+@media (max-width:600px){header[style]{padding:12px 16px 6px!important;row-gap:4px!important}header nav{width:100%;justify-content:space-between;gap:0!important;flex-wrap:nowrap!important}header .mx-nl{padding:0 6px!important;letter-spacing:.1em!important;font-size:12px!important}header nav .mx-btn{padding:0 14px!important;margin-left:0!important;font-size:12px!important;letter-spacing:.08em!important}}
 /*QVCSS*/:root{--qvol:.8}
 .mx-knob{position:relative;flex:none;width:40px;height:40px;border-radius:50%;cursor:ns-resize;touch-action:none;outline:none;display:flex;align-items:center;justify-content:center}
 .mx-knob:focus-visible{box-shadow:0 0 0 3px #F5AD0B}
@@ -54,6 +55,30 @@ nav[aria-label^="Read this case study"] .mx-btn:last-child{margin-right:40px}}
 .mx-kcap i{position:absolute;left:50%;top:3px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#F5AD0B}
 .mx-knob.is-mute .mx-kcap i{background:rgba(255,255,255,.4)}
 @media (max-width:420px){.mx-knob{width:34px;height:34px}.mx-kring{-webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px)}.mx-kcap{width:20px;height:20px}}
+/*QPLAYER*/
+.mx-exp,.mx-part,.mx-vlab{display:none}
+@media (max-width:600px){
+div[aria-label^="Music player"]{left:12px!important;right:12px!important;padding:6px 8px 6px 6px!important;gap:10px!important;border-radius:22px!important}
+div[aria-label^="Music player"] .mx-ptxt:not(.mx-eq){display:flex!important;flex:1 1 auto;width:auto!important;min-width:0}
+div[aria-label^="Music player"] .mx-part{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+div[aria-label^="Music player"] .mx-eq,div[aria-label^="Music player"] .mx-knob,div[aria-label^="Music player"] button[aria-label="Previous song"]{display:none!important}
+div[aria-label^="Music player"] .mx-exp{display:flex;position:absolute;left:0;top:0;bottom:0;width:calc(100% - 112px);align-items:center;justify-content:flex-end;padding:0 4px 0 0;border:0;background:transparent;color:var(--muted);cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent}
+div[aria-label^="Music player"].is-open{display:grid!important;grid-template-columns:1fr 64px 76px 64px 1fr;grid-template-areas:"x x x x x" "d d d d d" "t t t t t" ". p q n ." "v v k k .";justify-items:center;align-items:center;row-gap:14px!important;column-gap:8px!important;padding:12px 20px 24px!important;border-radius:30px!important;background:rgba(33,26,42,.97)!important}
+div[aria-label^="Music player"].is-open .mx-exp{position:static;grid-area:x;width:56px;height:32px;justify-content:center;padding:0}
+div[aria-label^="Music player"].is-open .mx-exp svg{rotate:180deg}
+div[aria-label^="Music player"].is-open .mx-disc{grid-area:d;width:min(56vw,220px)!important;height:min(56vw,220px)!important}
+div[aria-label^="Music player"].is-open .mx-disc>span{width:34%!important;height:34%!important;box-shadow:inset 0 0 0 12px #F5AD0B!important}
+div[aria-label^="Music player"].is-open .mx-ptxt:not(.mx-eq){grid-area:t;align-items:center;text-align:center;gap:4px;width:100%!important}
+div[aria-label^="Music player"].is-open .mx-ptxt [aria-live]{font-size:24px!important;line-height:30px!important}
+div[aria-label^="Music player"].is-open .mx-part{font-size:15px}
+div[aria-label^="Music player"].is-open button[aria-label="Previous song"]{display:flex!important;grid-area:p;width:56px;height:56px}
+div[aria-label^="Music player"].is-open button[aria-label="Next song"]{grid-area:n;width:56px;height:56px}
+div[aria-label^="Music player"].is-open .mx-pb svg{width:24px;height:24px}
+div[aria-label^="Music player"].is-open .mx-pb:not([aria-label$="song"]){grid-area:q;width:72px!important;height:72px!important}
+div[aria-label^="Music player"].is-open .mx-vlab{display:block;grid-area:v;justify-self:end;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+div[aria-label^="Music player"].is-open .mx-knob{display:flex!important;grid-area:k;justify-self:start;width:52px;height:52px}
+}
+/*QPLAYER-END*/
 /*QVCSS-END*/
 /*QTH*/.qth{appearance:none;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:inline-grid;place-items:center;cursor:pointer;padding:0;margin-left:4px;transition:rotate .5s cubic-bezier(.34,1.56,.64,1),background .3s}
 .qth:hover{rotate:-20deg}.qth:focus-visible{outline:2px solid #F5AD0B;outline-offset:2px}
@@ -175,12 +200,15 @@ a:hover .mx-star{animation-duration:1.2s}
 <div aria-hidden="true" style="{{pl.sky.glowStyle}}"></div>
 <div class="mx-grain" aria-hidden="true"></div>
 <div role="region" aria-label="Music player: songs I made" class="{{pl.cls}} isl" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 8px; border-radius: 999px; background: rgba(43,35,54,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: 0 18px 44px -14px rgba(0,0,0,.7); font-family:'Lexend', system-ui, sans-serif; color: var(--text)">
+<button type="button" class="mx-exp" onClick="{{pl.expand}}" aria-label="{{pl.expAria}}" aria-expanded="{{pl.expanded}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 <span class="mx-disc isl" aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; flex: none; background: repeating-radial-gradient(circle, #211A2A 0 2px, #22382c 2px 3px); box-shadow: inset 0 0 0 2px #211A2A; display: flex; align-items: center; justify-content: center"><span style="width: 16px; height: 16px; border-radius: 999px; background: #E9260B; box-shadow: inset 0 0 0 5px #F5AD0B"></span></span>
 <span class="mx-ptxt" style="display: flex; flex-direction: column; width: 132px; min-width: 0">
 <span style="font-family: 'Lexend', system-ui, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .1em; color: var(--muted)">{{pl.label}}</span>
 <span aria-live="polite" style="font-weight: 700; font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pl.title}}</span>
+<span class="mx-part">{{pl.artist}}</span>
 </span>
 <span class="mx-eq mx-ptxt" aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 16px; padding-right: 2px"><i></i><i></i><i></i><i></i></span>
+<span class="mx-vlab" aria-hidden="true">VOLUME</span>
 <span class="mx-knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" title="Volume: drag, scroll or use arrow keys"><span class="mx-kring" aria-hidden="true"></span><span class="mx-kcap" aria-hidden="true"><i></i></span></span>
 <button class="mx-pb" onClick="{{pl.prev}}" aria-label="Previous song" style="background: transparent; color: var(--text)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6zM20 5v14L9 12z"/></svg></button>
 <button class="mx-pb" onClick="{{pl.toggle}}" aria-label="{{pl.aria}}" style="width: 48px; height: 48px; background: #F5AD0B; color: var(--on-accent)"><sc-if value="{{pl.on}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></sc-if><sc-if value="{{pl.off}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></sc-if></button>
@@ -300,7 +328,8 @@ class Component extends DCLogic {
     if (this.__qgo) { this.__qgo = 0; setTimeout(() => go(i, true), 0); }
     return {
       sky: this.skyVals(),
-      cls: 'mx-player' + (on ? ' is-on' : ''),
+      cls: 'mx-player' + (on ? ' is-on' : '') + (st.popen ? ' is-open' : ''),
+      expand: () => this.setState({ popen: !st.popen }), expanded: st.popen ? 'true' : 'false', expAria: st.popen ? 'Close the player' : 'Open the player', artist: 'Quin Richards',
       on, off: !on,
       label: on ? 'NOW PLAYING, ' + (i + 1) + '/' + T.length : 'SONGS I MADE, ' + (i + 1) + '/' + T.length,
       title: T[i][0],
