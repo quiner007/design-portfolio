@@ -3,78 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recruit Ops · Points and tier economy · Quin Richards</title>
-<meta name="description" content="Quin Richards, UX and game designer.">
-<meta property="og:title" content="Recruit Ops · Points and tier economy · Quin Richards">
-<meta property="og:description" content="Quin Richards, UX and game designer.">
-<meta property="og:image" content="assets/0f172df78bd08b3962814cffe69580f5.jpg">
-<meta name="theme-color" content="#0d1a13">
+<title>Recruit Ops: the points | Quin Richards</title>
+<meta name="description" content="How Recruit Ops points are earned, and what they buy over a few visits.">
+<meta name="theme-color" content="#0B0D12">
 <link rel="icon" type="image/svg+xml" href="assets/q-logo.svg">
 <link rel="apple-touch-icon" href="assets/q-logo-touch.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet">
+<script>if (window.self !== window.top) document.documentElement.classList.add('emb');</script>
 <style>
-body{margin:0;background:#0B0D12}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0D12;color:#F5F3EE;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto;padding:48px 40px 56px;display:flex;flex-direction:column;gap:36px}
+html.emb main{padding-top:40px}
+.back{color:#A3A9B6;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+html.emb .back{display:none}
+.k{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFC145}
+h1,h2{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,48px);line-height:1;margin-top:6px}
+h2{font-size:20px;line-height:1.1}
+p{margin:0}
+.lede{font-size:18px;line-height:1.55;color:#A3A9B6;max-width:640px;margin-top:12px}
+.earn{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.earn span{border-radius:14px;background:#151922;padding:14px 18px;font-size:clamp(17px,2.4vw,22px);animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.earn i{font-style:normal;color:#7D8494;font-size:22px}
+.earn span:nth-of-type(2){animation-delay:.12s}.earn span:nth-of-type(3){animation-delay:.24s}
+.earn .t{background:#FFC145;color:#0B0D12}
+/* the ladder */
+.lad{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:34px 0 0}
+.lad::before,.lad::after{content:"";position:absolute;top:10px;left:12px;right:12px;height:4px;border-radius:4px}
+.lad::before{background:#1A1E28}
+.lad::after{background:#FFC145;transform-origin:0 50%;animation:grow 2.6s cubic-bezier(.4,.6,.2,1) .3s both}
+.st{position:relative;border-radius:18px;background:#151922;padding:20px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--c);animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.st::before{content:"";position:absolute;top:-30px;left:12px;width:16px;height:16px;border-radius:50%;background:#0B0D12;border:3px solid var(--c);box-sizing:border-box}
+.st:nth-child(1){animation-delay:.35s}.st:nth-child(2){animation-delay:.9s}.st:nth-child(3){animation-delay:1.6s}.st:nth-child(4){animation-delay:2.3s}
+.st .k{color:var(--c)}
+.st b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:30px;line-height:1}
+.st small{font-size:13px;color:#7D8494}
+.st p{font-size:16px;line-height:1.4;font-weight:600;margin-top:6px}
+.st p span{display:block;font-weight:400;font-size:14px;color:#A3A9B6}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiers li{border-radius:18px;border:1px solid rgba(245,243,238,.12);padding:20px;display:flex;flex-direction:column;gap:8px}
+.tiers .k{color:var(--c)}
+.tiers b{font-size:17px}
+.tiers p{font-size:15px;line-height:1.5;color:#A3A9B6}
+.note{font-size:14px;line-height:1.5;color:#7D8494}
+@media (max-width:820px){
+  .lad{grid-template-columns:1fr;padding:0 0 0 34px;gap:10px}
+  .lad::before,.lad::after{top:12px;bottom:12px;left:8px;right:auto;width:4px;height:auto}
+  .st{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline}.st .k{grid-column:1/-1}.st small{display:none}.st p{margin:0}
+  .lad::after{transform-origin:50% 0;animation-name:growy}
+  .st::before{top:22px;left:-32px}
+  .tiers{grid-template-columns:1fr}
+}
+@keyframes growy{from{transform:scaleY(0)}to{transform:none}}
+@media (max-width:520px){main{padding:28px 18px 40px;gap:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-
-<style>body{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;box-sizing:border-box}</style>
 </head>
 <body>
-<div id="root"></div>
-<template id="dc-template">
-<div style="width: 1200px; height: 1400px; box-sizing: border-box; background: #0B0D12; color: #F5F3EE; font-family: 'IBM Plex Sans', sans-serif; padding: 56px; display: flex; flex-direction: column; gap: 32px">
+<main>
+<a class="back" href="recruit-ops.html#economy">← Back to Recruit Ops</a>
+<header>
+<span class="k">Recruit Ops / the points</span>
+<h1>What you can get, and when</h1>
+<p class="lede">Every visit earns the same way, and the bank never resets. Something small on day one, a real pin on visit two, and the big stuff if you keep coming back.</p>
+</header>
 
-<div><div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 15px; letter-spacing: .14em; color: #FFC145">Recruit Ops · economy</div><h1 style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: -.01em">Three quests a day. Points never reset.</h1><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #A3A9B6">A small daily drop gives people a reason to come back. A bank that never resets makes the big rewards worth saving for. Targets to check in testing.</p></div>
-
-<section style="border-radius: 18px; background: #151922; border: 1px solid rgba(245,243,238,0.12); padding: 24px; display: flex; flex-direction: column; gap: 6px">
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 14px; letter-spacing: .14em; color: #A3A9B6; margin-bottom: 6px">How you earn</div>
-<sc-for list="{{earn}}" as="e" hint-placeholder-count="3">
-<div style="display: flex; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(245,243,238,0.12)"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: rgba(255,193,69,0.14); border: 1px solid #8C6A1E; color: #FFC145">{{e.g}}</span><span style="flex: 1; font-size: 17px; font-weight: 500">{{e.t}}</span><span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 19px; letter-spacing: -.01em; color: #FFC145">+{{e.p}}</span></div>
-</sc-for>
+<section style="display:flex;flex-direction:column;gap:14px">
+<h2>One ride earns</h2>
+<div class="earn"><span>First tap 50</span><i>+</i><span>3 quests × 100</span><i>=</i><span class="t">350</span></div>
 </section>
 
-<section style="border-radius: 18px; border: 2px solid #FFC145; background: linear-gradient(180deg, rgba(255,193,69,0.14), rgba(255,193,69,0) 70%), #151922; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em">
-<span style="font-size: 16px; letter-spacing: .3em; color: #FFC145; width: 100%">A full day, max</span>
-<span style="font-size: 32px">3 quests × 100</span><span style="font-size: 32px; color: #A3A9B6">+</span><span style="font-size: 32px">patrol 50</span><span style="font-size: 32px; color: #A3A9B6">+</span><span style="font-size: 32px">first tap 50</span><span style="font-size: 32px; color: #A3A9B6">=</span><span style="font-size: 48px; color: #FFC145">400 pts</span><span style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 20px; color: #A3A9B6; padding-top: 8px; border-top: 1px solid rgba(245,243,238,0.12)">Banked: <span style="color: #F5F3EE">visit 1 · 400</span>→<span style="color: #F5F3EE">visit 3 · 1,200</span>→<span style="color: #FFC145">visit 7 · 2,800 = hero mini-mission</span></span>
+<section style="display:flex;flex-direction:column;gap:14px">
+<h2>Saving up, one ride a visit</h2>
+<ol class="lad" style="list-style:none;margin:0">
+<li class="st" style="--c:#4CD7E6"><span class="k">Visit 1</span><b>350</b><small>banked</small><p>Field gear<span>150 to 300</span></p></li>
+<li class="st" style="--c:#FFC145"><span class="k">Visit 2</span><b>700</b><small>banked</small><p>Your first pin<span>600</span></p></li>
+<li class="st" style="--c:#FF5B2E"><span class="k">Visit 6</span><b>2,100</b><small>banked</small><p>Priority return time<span>2,000</span></p></li>
+<li class="st" style="--c:#FF5B2E"><span class="k">Visit 8</span><b>2,800</b><small>banked</small><p>Hero mini-mission<span>2,500</span></p></li>
+</ol>
 </section>
 
-<div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
-<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
-<section style="border-radius: 18px; background: #151922; border: 1px solid rgba(245,243,238,0.12); border-top: 3px solid {{t.c}}; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: {{t.tint}}; border: 1px solid {{t.edge}}; color: {{t.c}}">{{t.g}}</span>
-<div><div style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 29px; line-height: 1; letter-spacing: -.01em">{{t.name}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 14px; letter-spacing: .14em; color: {{t.c}}">{{t.kind}}</div></div>
-<div style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 22px; letter-spacing: -.01em">{{t.cost}}</div>
-<div style="font-size: 15px; line-height: 1.5; color: #A3A9B6">{{t.time}}</div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(245,243,238,0.12)">
-<sc-for list="{{t.items}}" as="i" hint-placeholder-count="3"><span style="font-size: 15px; line-height: 1.4">· {{i}}</span></sc-for>
-</div>
-<div style="margin-top: auto; padding: 12px; border-radius: 12px; background: #11141A; font-size: 14px; line-height: 1.45; color: #F5F3EE">{{t.why}}</div>
+<section style="display:flex;flex-direction:column;gap:14px">
+<h2>Three kinds of reward</h2>
+<ul class="tiers">
+<li style="--c:#4CD7E6"><span class="k">Field gear, digital</span><b>150 to 300</b><p>Frames, avatars and ride badges. They cost the park nothing, so they can be generous.</p></li>
+<li style="--c:#FFC145"><span class="k">Recon, pins</span><b>600 to 1,500</b><p>Earned, never sold. That’s what makes a pin worth trading.</p></li>
+<li style="--c:#FF5B2E"><span class="k">Priority, in person</span><b>2,000 to 2,500</b><p>Only reachable by saving, so it stays special. How many go out each day is set with park operations.</p></li>
+</ul>
 </section>
-</sc-for>
-</div>
-</div>
-</template>
-<script src="dc.js"></script>
-<script>window.__EXT={};
 
-class Component extends DCLogic {
-  renderVals() {
-    return {
-      earn: [
-        { g: '★', t: 'Daily quest drop: 3 queue quests, new at park open', p: '100 each' },
-        { g: '◈', t: 'Campus patrol, no queue needed', p: 50 },
-        { g: '✺', t: 'First tap-in of the day (once per visit day)', p: 50 }
-      ],
-      tiers: [
-        { name: 'Field gear', kind: 'Digital', g: '✺', cost: '150 to 300 pts', time: 'Spend on day one. A quick win.', items: ['Profile frames', 'Recruit avatars', 'Attraction badges'], why: 'Costs nothing to give out, so it can be generous.', c: '#4CD7E6', tint: 'rgba(76,215,230,0.14)', edge: '#23707A' },
-        { name: 'Recon', kind: 'Pins', g: '◆', cost: '600 to 1,500 pts', time: 'Two to four visits. Something real to take home.', items: ['Series pins', 'Attraction pins', 'Full campus set'], why: 'Earned, never sold. That is what makes a pin worth trading.', c: '#FFC145', tint: 'rgba(255,193,69,0.14)', edge: '#8C6A1E' },
-        { name: 'Priority', kind: 'In person', g: '★', cost: '2,000 to 2,500 pts', time: 'Five to seven visits of saving. Built for passholders.', items: ['Priority return time · 2,000', 'Hero mini-mission · 2,500'], why: 'Only reachable by saving, so it stays special. Capacity is set with park operations.', c: '#FF5B2E', tint: 'rgba(255,91,46,0.14)', edge: '#8A3218' }
-      ]
-    };
-  }
-}
-
-dcBoot(Component,{});
-</script>
+<p class="note">Ride more than once in a visit and you get there faster. Points never expire, and missing a day costs nothing.</p>
+</main>
 </body>
 </html>

@@ -3,85 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recruit Ops · Guest journey map · Quin Richards</title>
-<meta name="description" content="Quin Richards, UX and game designer.">
-<meta property="og:title" content="Recruit Ops · Guest journey map · Quin Richards">
-<meta property="og:description" content="Quin Richards, UX and game designer.">
-<meta property="og:image" content="assets/0f172df78bd08b3962814cffe69580f5.jpg">
-<meta name="theme-color" content="#0d1a13">
+<title>Recruit Ops: one ride, start to finish | Quin Richards</title>
+<meta name="description" content="One ride on Mission: BREAKOUT!, and where Recruit Ops steps in.">
+<meta name="theme-color" content="#0B0D12">
 <link rel="icon" type="image/svg+xml" href="assets/q-logo.svg">
 <link rel="apple-touch-icon" href="assets/q-logo-touch.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet">
+<script>if (window.self !== window.top) document.documentElement.classList.add('emb');</script>
 <style>
-body{margin:0;background:#0B0D12}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0D12;color:#F5F3EE;font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto;padding:48px 40px 56px;display:flex;flex-direction:column;gap:36px}
+html.emb main{padding-top:40px}
+.back{color:#A3A9B6;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+html.emb .back{display:none}
+.k{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FF5B2E}
+h1,h2{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,48px);line-height:1;margin-top:6px}
+h2{font-size:20px;line-height:1.1}
+p{margin:0}
+.lede{font-size:18px;line-height:1.55;color:#A3A9B6;max-width:640px;margin-top:12px}
+.big{display:flex;gap:40px;flex-wrap:wrap}
+.big div{display:flex;flex-direction:column;gap:2px}
+.big b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1}
+.big span{font-size:15px;color:#A3A9B6}
+.bar{position:relative;height:28px;border-radius:999px;background:#1A1E28;overflow:visible}
+.bar .ln,.bar .rd{position:absolute;top:0;bottom:0}
+.bar .ln{left:0;width:94.6%;border-radius:999px 0 0 999px;background:#FF5234;transform-origin:0 50%;animation:grow 2.4s cubic-bezier(.3,.7,.2,1) .2s both}
+.bar .rd{right:0;width:5.4%;border-radius:0 999px 999px 0;background:#A3A9B6;transform-origin:0 50%;animation:grow .5s ease-out 2.6s both}
+.q{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:6px;background:#0B0D12;border:2px solid #FFC145;transform:rotate(45deg) scale(0);animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.q:nth-of-type(1){left:24%;animation-delay:.9s}.q:nth-of-type(2){left:48%;animation-delay:1.35s}.q:nth-of-type(3){left:72%;animation-delay:1.8s}
+.lab{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#A3A9B6}
+.lab .o{color:#FF5B2E}.lab .y{color:#FFC145}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pop{to{transform:rotate(45deg) scale(1)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.steps li{border-radius:18px;background:#151922;padding:20px;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--c);animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.steps li:nth-child(1){animation-delay:.3s}.steps li:nth-child(2){animation-delay:.45s}.steps li:nth-child(3){animation-delay:.6s}.steps li:nth-child(4){animation-delay:.75s}
+.steps .k{color:var(--c)}
+.steps p{font-size:16px;line-height:1.5;color:#D9D7D1}
+.steps li.hi{background:linear-gradient(180deg,rgba(255,82,52,.16),rgba(255,82,52,0) 70%),#151922}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.note{font-size:14px;line-height:1.5;color:#7D8494}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){main{padding:28px 18px 40px;gap:28px}.steps{grid-template-columns:1fr}.big{gap:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.q{transform:rotate(45deg)}}
 </style>
-
-<style>body{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;box-sizing:border-box}</style>
 </head>
 <body>
-<div id="root"></div>
-<template id="dc-template">
-<div style="width: 2740px; height: 1400px; box-sizing: border-box; background: #0B0D12; color: #F5F3EE; font-family: 'IBM Plex Sans', sans-serif; padding: 56px 64px; display: flex; flex-direction: column; gap: 28px">
+<main>
+<a class="back" href="recruit-ops.html#journey">← Back to Recruit Ops</a>
+<header>
+<span class="k">Recruit Ops / one ride, start to finish</span>
+<h1>Most of the trip is the wait</h1>
+<p class="lede">A trip to Mission: BREAKOUT! is a long line and a short ride. The ride already works. Recruit Ops only fills the line.</p>
+</header>
 
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
-<div><div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 15px; letter-spacing: .14em; color: #FF5B2E">Recruit Ops · guest journey</div><h1 style="margin: 4px 0 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: -.01em">One afternoon at Avengers Campus</h1></div>
-<div style="display: flex; gap: 24px; font-size: 16px; color: #A3A9B6"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #A3A9B6"></span>Today</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FF5B2E"></span>With Recruit Ops</span><span>Persona: [Annual passholder, 20s, visits monthly]</span></div>
+<section aria-label="Time in line compared to time on the ride">
+<div class="big"><div><b style="color:#FF5234">35 min</b><span>in line</span></div><div><b style="color:#A3A9B6">2 min</b><span>on the ride</span></div></div>
+<div style="margin-top:22px">
+<div class="bar"><span class="ln"></span><span class="rd"></span><i class="q"></i><i class="q"></i><i class="q"></i></div>
+<div class="lab"><span>Tap in</span><span class="y">◆ 3 quests along the way</span><span>Ride</span></div>
 </div>
+</section>
 
-<div style="flex: 1; display: grid; grid-template-columns: 200px repeat(8, minmax(0, 1fr)); grid-template-rows: auto 190px auto auto auto auto auto; gap: 10px">
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2>Where Recruit Ops steps in</h2>
+<ol class="steps">
+<li style="--c:#4CD7E6"><span class="k">Tap in</span><p>The MagicBand tap you already do at the entrance. Now it also unlocks three quests.</p></li>
+<li class="hi" style="--c:#FF5234"><span class="k">The line, 35 min</span><p>Each quest is about a room you walk through, so your eyes go back to the set.</p></li>
+<li style="--c:#A3A9B6"><span class="k">The ride, 2 min</span><p>Nothing changes. Phones away. The app stays quiet.</p></li>
+<li style="--c:#FFC145"><span class="k">After</span><p>See what you banked and what it buys. Points carry over to your next visit.</p></li>
+</ol>
+</section>
 
-<div></div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8">
-<div style="border-radius: 14px; padding: 16px; background: {{s.head}}; color: #0B0D12; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 14px; letter-spacing: .14em">{{s.n}}</span><span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1; letter-spacing: -.01em">{{s.t}}</span></div>
-</sc-for>
-
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 17px; letter-spacing: .14em; color: #A3A9B6; padding-top: 12px">How it feels</div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8">
-<div style="border-radius: 14px; background: #11141A; padding: 14px; display: flex; align-items: flex-end; justify-content: center; gap: 14px">
-<span style="width: 34px; height: {{s.todayH}}; border-radius: 6px 6px 0 0; background: #A3A9B6"></span>
-<span style="width: 34px; height: {{s.roH}}; border-radius: 6px 6px 0 0; background: #FF5B2E"></span>
-</div>
-</sc-for>
-
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 17px; letter-spacing: .14em; color: #A3A9B6; padding-top: 12px">Guest is doing</div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8"><div style="border-radius: 14px; background: #151922; border: 1px solid rgba(245,243,238,0.12); padding: 14px; font-size: 16px; line-height: 1.45">{{s.doing}}</div></sc-for>
-
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 17px; letter-spacing: .14em; color: #A3A9B6; padding-top: 12px">Touchpoint</div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8"><div style="border-radius: 14px; background: #151922; border: 1px solid rgba(245,243,238,0.12); padding: 14px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: -.01em; color: #4CD7E6">{{s.touch}}</div></sc-for>
-
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 17px; letter-spacing: .14em; color: #A3A9B6; padding-top: 12px">Pain point today</div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8"><div style="border-radius: 14px; background: #11141A; padding: 14px; font-size: 16px; line-height: 1.45; color: #A3A9B6">{{s.pain}}</div></sc-for>
-
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 17px; letter-spacing: .14em; color: #FF5B2E; padding-top: 12px">Recruit Ops opportunity</div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8"><div style="border-radius: 14px; border: 2px solid #FF5B2E; background: rgba(255,91,46,0.10); padding: 14px; font-size: 16px; line-height: 1.45; font-weight: 500">{{s.opp}}</div></sc-for>
-
-<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; text-transform: uppercase; font-size: 17px; letter-spacing: .14em; color: #FFC145; padding-top: 12px">Guardrail</div>
-<sc-for list="{{stages}}" as="s" hint-placeholder-count="8"><div style="border-radius: 14px; border: 1px dashed #8C6A1E; padding: 14px; font-size: 15px; line-height: 1.45; color: #FFC145">{{s.guard}}</div></sc-for>
-</div>
-</div>
-</template>
-<script src="dc.js"></script>
-<script>window.__EXT={};
-
-class Component extends DCLogic {
-  renderVals() {
-    const H = (n) => (n * 30) + 'px';
-    const S = [
-      { t: 'Plan', touch: 'Disneyland app', doing: 'Checks wait times the night before.', pain: 'No reason to open the app until you arrive.', opp: 'A teaser assignment and a recruit ID waiting in the app.', guard: 'Optional. The park works fine without it.', today: 2, ro: 3, head: '#A3A9B6' },
-      { t: 'Arrive', touch: 'The land itself', doing: 'Walks into Campus, phone in pocket.', pain: 'The story feels like set dressing.', opp: 'Base camp wakes up when you enter the land.', guard: 'One gentle alert per visit, max.', today: 3, ro: 4, head: '#A3A9B6' },
-      { t: 'Tap in', touch: 'MagicBand or phone', doing: 'Taps in at the attraction entrance.', pain: 'Tapping in is purely a ticket check.', opp: 'The tap you already do unlocks queue missions.', guard: 'Zero extra steps at the turnstile.', today: 3, ro: 4, head: '#4CD7E6' },
-      { t: 'Queue', touch: 'App + queue scenery', doing: 'Waits 35 minutes.', pain: 'Dead time. Phones come out anyway.', opp: 'Missions use the real scenery around you: spot-it, trivia, sound.', guard: 'Quests pause when the line moves. Audio version for every visual.', today: 1, ro: 4, head: '#FF5B2E' },
-      { t: 'Ride', touch: 'The attraction', doing: 'Rides.', pain: 'None. This part already works.', opp: 'Nothing. The ride stays untouched.', guard: 'No phones on board, ever.', today: 5, ro: 5, head: '#A3A9B6' },
-      { t: 'Debrief', touch: 'App', doing: 'Exits, checks the photo.', pain: 'The story ends at the exit door.', opp: 'Instant debrief: points, progress, what to do next.', guard: 'Under 10 seconds to read.', today: 2, ro: 4, head: '#4CD7E6' },
-      { t: 'Redeem', touch: 'Kiosk + cast member', doing: 'Wanders into a shop.', pain: 'Merch is just shopping.', opp: 'Pins you earned, picked up with one scan.', guard: 'Cast members scan a code. They never check answers.', today: 3, ro: 5, head: '#FFC145' },
-      { t: 'Return', touch: 'App notification', doing: 'Leaves Campus.', pain: 'Nothing carries over between visits.', opp: 'Points bank across visits toward the big rewards, and only three new quests drop each day, so tomorrow always has something new.', guard: 'Points never expire. Missed days don\u2019t stack up or guilt you.', today: 2, ro: 4, head: '#FFC145' }
-    ];
-    return { stages: S.map((s, i) => Object.assign({ n: 'Stage ' + (i + 1), todayH: H(s.today), roH: H(s.ro) }, s)) };
-  }
-}
-
-dcBoot(Component,{});
-</script>
+<p class="note">35 minutes is the wait used in the prototype. Real waits change all day.</p>
+</main>
 </body>
 </html>

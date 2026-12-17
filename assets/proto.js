@@ -1,7 +1,9 @@
 /* Opens the clickable prototypes (cue-*.html, ro-1..6) over the case study in a phone frame,
-   with a Quit button. Recruit Ops also gets a step-by-step coach next to the phone. */
+   with a Quit button. Recruit Ops also gets a step-by-step coach next to the phone.
+   Supporting boards (ro-journey, ro-economy) open in a big sheet over the page the same way. */
 (function () {
   var PROTO = /(^|\/)(cue-[a-z]+|ro-\d-[a-z]+)\.html(\?.*)?$/;
+  var SHEET = /(^|\/)(ro-journey|ro-economy)\.html(#.*)?$/;
 
   // Recruit Ops walkthrough: one entry per screen, in order.
   var STEPS = [
@@ -50,7 +52,12 @@
       '.pov-row{flex:1;min-height:0;width:100%}.pov-ph{padding:0;border-radius:0;box-shadow:none;width:100vw;height:100%}' +
       '.pov-clip{border-radius:0;width:100%!important;height:100%!important}.pov-ph iframe{width:100%!important;height:100%!important;transform:none!important;border-radius:0}' +
       '.pov:not(.co) .pov-row{height:100dvh}}' +
-    '@media (prefers-reduced-motion:reduce){.pov,.pov-now{animation:none}}';
+    '.pov.sh .pov-bar{width:min(1100px,100%)}' +
+    '.pov-sheet{width:min(1100px,100%);height:calc(100dvh - 96px);border-radius:24px;overflow:hidden;background:#0B0D12;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);animation:povup .35s cubic-bezier(.2,.8,.2,1)}' +
+    '.pov-sheet iframe{display:block;width:100%;height:100%;border:0;background:#0B0D12}' +
+    '@keyframes povup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}' +
+    '@media (max-width:600px){.pov.sh .pov-bar{position:static;width:100%;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 10px 8px 16px;background:#11141A}.pov.sh .pov-bar b{display:block;font-size:12px}.pov.sh .pov-quit{min-height:40px;padding:0 14px;font-size:13px}.pov-sheet{flex:1;height:auto;min-height:0;border-radius:0;box-shadow:none}}' +
+    '@media (prefers-reduced-motion:reduce){.pov,.pov-now,.pov-sheet{animation:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var ov = null, opener = null, coach = false, lastKey = '';
@@ -148,10 +155,33 @@
     ov.focus({ preventScroll: true });
   }
 
+  function openSheet(href, title) {
+    close();
+    coach = false;
+    ov = document.createElement('div');
+    ov.className = 'pov sh';
+    ov.tabIndex = -1;
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
+    ov.innerHTML = '<div class="pov-bar"><b></b><button type="button" class="pov-quit">Close <span aria-hidden="true">✕</span></button></div>' +
+      '<div class="pov-sheet"><iframe title="" src=""></iframe></div>';
+    ov.querySelector('b').textContent = title.toUpperCase();
+    var f = ov.querySelector('iframe'); f.title = title; f.src = href;
+    ov.querySelector('.pov-quit').addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.body.appendChild(ov);
+    document.documentElement.style.overflow = 'hidden';
+    ov.focus({ preventScroll: true });
+  }
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     var href = a.getAttribute('href');
+    if (SHEET.test(href)) {
+      e.preventDefault(); opener = a;
+      openSheet(href, /economy/.test(href) ? 'Recruit Ops: the points' : 'Recruit Ops: one ride, start to finish');
+      return;
+    }
     if (!PROTO.test(href)) return;
     e.preventDefault();
     opener = a;
