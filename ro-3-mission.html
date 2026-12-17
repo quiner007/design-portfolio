@@ -3,96 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recruit Ops · Queue mission · Quin Richards</title>
-<meta name="description" content="Quin Richards, UX and game designer.">
-<meta property="og:title" content="Recruit Ops · Queue mission · Quin Richards">
-<meta property="og:description" content="Quin Richards, UX and game designer.">
+<title>Recruit Ops: Quests in line | Quin Richards</title>
+<meta name="description" content="Recruit Ops prototype by Quin Richards, UX and game designer.">
+<meta property="og:title" content="Recruit Ops: Quests in line | Quin Richards">
+<meta property="og:description" content="Recruit Ops prototype by Quin Richards, UX and game designer.">
 <meta property="og:image" content="assets/0f172df78bd08b3962814cffe69580f5.jpg">
-<meta name="theme-color" content="#0d1a13">
+<meta name="theme-color" content="#0B0D12">
 <link rel="icon" type="image/svg+xml" href="assets/q-logo.svg">
 <link rel="apple-touch-icon" href="assets/q-logo-touch.png">
-
+<script>if (window.self !== window.top) document.documentElement.classList.add('emb');</script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0B0D12}
-a{color:#FFC145}a:hover{color:#F5F3EE}
+html,body{background:#0B0D12}
+body{margin:0;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+html.emb body{padding:0;min-height:0;overflow:hidden}
+a{color:#FFC145}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
 a:focus-visible,button:focus-visible{outline:2px solid #F5F3EE;outline-offset:2px}
 .ch{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .dsp{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-</style>
+.scr{width:390px;height:844px;background:#0B0D12;color:#F5F3EE;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scr>header{padding:20px 20px 14px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pts{padding:7px 12px;background:rgba(255,193,69,.12);color:#FFC145;font-size:13px}
+.scr h1{margin:0;font-size:34px;line-height:1}
+.stripe{height:3px;flex:none;background:repeating-linear-gradient(135deg,var(--s,#FF5B2E) 0 6px,transparent 6px 12px);background-size:17px 3px;animation:stripe 1.6s linear infinite}
+@keyframes stripe{to{background-position:17px 0}}
+.scr>main{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.scr>main::-webkit-scrollbar{display:none}
+.scr>main>*{flex-shrink:0}
+.cta{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px;border:0;width:100%;box-sizing:border-box;background:#F5F3EE;color:#0B0D12}
+.cta .dsp{font-size:17px}
+.cta.off{background:#1E2330;color:#6B7280;cursor:default}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid rgba(245,243,238,.18);color:#F5F3EE;text-decoration:none;font-size:14px;font-weight:500;background:transparent;width:100%;box-sizing:border-box}
+.go .arr{display:inline-block;animation:nudge 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
+.go{position:relative;overflow:hidden;isolation:isolate}
+.go::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 2.8s ease-in-out infinite 1s}
+@keyframes sheen{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.card{background:#151922;padding:14px}
+.muted{color:#A3A9B6}
+nav.tabs{height:76px;flex:none;background:#11141A;border-top:1px solid rgba(245,243,238,.10);display:flex}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#A3A9B6;border-top:2px solid transparent;transition:color .2s}
+nav.tabs a[aria-current]{color:#FF5B2E;border-top-color:#FF5B2E}
+.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#root>.scr{animation:scrin .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scrin{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@media (max-width:600px){body{padding:0}#root{width:100%}.scr{width:100vw;height:100vh;height:100dvh}.scr>main{overflow-y:auto;-webkit-overflow-scrolling:touch}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-<style>body{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;box-sizing:border-box}</style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.seg i{height:4px;background:#1E2330;transition:background .3s}
+.where{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#151922;border-left:3px solid #4CD7E6}
+.clue{position:relative;height:118px;background:#151922;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.clue svg{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ans{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 14px;border:0;text-align:left;font-size:15px;transition:background .18s,color .18s,transform .18s}
+.ans:active{transform:scale(.98)}
+.ans.bad{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fb{padding:14px 16px;display:flex;flex-direction:column;gap:6px;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.plus{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.audio{background:transparent;border:0;color:#A3A9B6;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0;align-self:flex-start;display:flex;align-items:center;gap:8px}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.bars i{width:3px;background:#4CD7E6;animation:eq .8s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.board{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.lift{animation:lift 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes lift{0%,100%{transform:translateY(18px)}50%{transform:translateY(-18px)}}
+
+</style>
 </head>
 <body>
 <div id="root"></div>
 <template id="dc-template">
-<div style="width: 390px; height: 844px; background: #0B0D12; color: #F5F3EE; font-family: 'IBM Plex Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
-
-<header style="padding: 20px 20px 14px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl" style="color: #FF5B2E">Mission 01 / 03 · Queue</span><span class="lbl" style="color: #FFC145; font-size: 13px">+100</span></div>
-<h1 class="dsp" style="margin: 0; font-size: 30px; line-height: 1">Spot the artifact</h1>
-<div aria-label="Mission 1 of 3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; background: #FF5B2E"></span><span style="height: 4px; background: #1E2330"></span><span style="height: 4px; background: #1E2330"></span></div>
+<div class="scr">
+<sc-if value="{{play}}" hint-placeholder-val="{{true}}">
+<header>
+<div class="top"><span class="lbl" style="color:#FF5B2E">Quest {{num}} of 03</span><span class="lbl ch pts">&#9670; {{pts}}</span></div>
+<h1 class="dsp">{{title}}</h1>
+<div class="seg" aria-label="Quest {{num}} of 3"><i style="background:{{s1}}"></i><i style="background:{{s2}}"></i><i style="background:{{s3}}"></i></div>
 </header>
-
-<main style="flex: 1; overflow: hidden; padding: 8px 20px 18px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 15px; line-height: 1.5">Look at the display case on your left. Which item matches this outline?</p>
-<div style="position: relative; height: 190px; background: #151922; display: flex; align-items: center; justify-content: center">
-<span aria-hidden="true" style="position: absolute; left: 10px; top: 10px; width: 22px; height: 22px; border-left: 2px solid #FFC145; border-top: 2px solid #FFC145"></span>
-<span aria-hidden="true" style="position: absolute; right: 10px; top: 10px; width: 22px; height: 22px; border-right: 2px solid #FFC145; border-top: 2px solid #FFC145"></span>
-<span aria-hidden="true" style="position: absolute; left: 10px; bottom: 10px; width: 22px; height: 22px; border-left: 2px solid #FFC145; border-bottom: 2px solid #FFC145"></span>
-<span aria-hidden="true" style="position: absolute; right: 10px; bottom: 10px; width: 22px; height: 22px; border-right: 2px solid #FFC145; border-bottom: 2px solid #FFC145"></span>
-<svg role="img" aria-label="Outline of a tall six-sided canister with a domed lid" width="110" height="130" viewBox="0 0 120 140"><path d="M30 40 Q60 8 90 40 Z M24 40 H96 L104 60 V118 L96 132 H24 L16 118 V60 Z" fill="none" stroke="#FFC145" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/></svg>
-<span class="lbl" style="position: absolute; right: 40px; top: 14px; color: #A3A9B6">0:42</span>
-</div>
-<div role="radiogroup" aria-label="Answers" style="display: flex; flex-direction: column; gap: 8px">
+<main>
+<div class="where in"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4CD7E6" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span style="display:flex;flex-direction:column;gap:2px"><span class="lbl" style="color:#4CD7E6">{{zone}}</span><span style="font-size:13px;color:#A3A9B6">{{where}}</span></span></div>
+<p style="margin:0;font-size:15px;line-height:1.5">{{prompt}}</p>
+<div class="ch clue"><sc-if value="{{cPaw}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#FFC145" stroke-width="3"><ellipse cx="32" cy="42" rx="13" ry="11"/><circle cx="16" cy="26" r="6"/><circle cx="26" cy="15" r="6"/><circle cx="38" cy="15" r="6"/><circle cx="48" cy="26" r="6"/></svg></sc-if><sc-if value="{{cVent}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#FFC145" stroke-width="3"><rect x="4" y="4" width="102" height="72" stroke-dasharray="7 6"/><path d="M18 20h74M18 32h74M18 44h74M18 56h74"/></svg></sc-if><sc-if value="{{cCan}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="84" height="96" viewBox="0 0 70 80" fill="none" stroke="#FFC145" stroke-width="3"><path d="M10 14h50l-5 60H15z" stroke-dasharray="7 5"/><path d="M6 14h58M22 6h26"/><text x="35" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#FFC145" stroke="none">CHOW</text></svg></sc-if><span class="lbl" style="color:#FFC145">{{look}}</span></div>
+<div role="radiogroup" aria-label="Answers" style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{answers}}" as="a" hint-placeholder-count="3">
-<button role="radio" aria-checked="{{a.on}}" onClick="{{a.pick}}" class="ch" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 16px; background: {{a.bg}}; color: {{a.fg}}">
-<span class="lbl" style="font-size: 14px">{{a.k}}</span>
-<span style="flex: 1; font-weight: 600; font-size: 15px">{{a.t}}</span>
-</button>
+<button type="button" role="radio" aria-checked="{{a.on}}" onClick="{{a.pick}}" class="ch ans {{a.cls}}" style="background:{{a.bg}};color:{{a.fg}}"><span class="lbl" style="font-size:12px;opacity:.8">{{a.k}}</span><span style="flex:1">{{a.t}}</span><span class="lbl">{{a.mark}}</span></button>
 </sc-for>
 </div>
-<button style="all: unset; cursor: pointer; font-size: 13px; color: #4CD7E6; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; min-height: 40px; display: flex; align-items: center">Can't see the case? Play the audio version</button>
-<a href="ro-4-debrief.html" class="ch" style="margin-top: auto; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #F5F3EE; color: #0B0D12; text-decoration: none"><span class="dsp" style="font-size: 16px">{{lockLabel}}</span><span aria-hidden="true">→</span></a>
+<sc-if value="{{ask}}" hint-placeholder-val="{{true}}">
+<button type="button" class="audio" onClick="{{toggleAudio}}"><sc-if value="{{audioOn}}" hint-placeholder-val="{{false}}"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></sc-if>{{audioLabel}}</button>
+<p aria-live="polite" style="margin:0;min-height:20px;font-size:13px;color:#FF8A6B">{{msg}}</p>
+<button type="button" onClick="{{lock}}" class="ch cta {{lockCls}}" style="margin-top:auto"><span class="dsp">{{lockLabel}}</span><span class="arr" aria-hidden="true">&rarr;</span></button>
+</sc-if>
+<sc-if value="{{ok}}" hint-placeholder-val="{{false}}">
+<div class="ch fb" style="background:#4CD7E6;color:#0B0D12;margin-top:auto" aria-live="polite"><span style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Correct, banked</span><span class="dsp plus" style="font-size:22px">+100</span></span><span style="font-size:14px;line-height:1.4">{{fact}}</span></div>
+<button type="button" onClick="{{next}}" class="ch cta go"><span class="dsp">{{nextLabel}}</span><span class="arr" aria-hidden="true">&rarr;</span></button>
+</sc-if>
 </main>
-
-<nav aria-label="Recruit Ops" style="height: 76px; flex: none; background: #11141A; border-top: 1px solid rgba(245,243,238,0.10); display: flex">
-<a href="ro-1-base.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #A3A9B6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 21 7v10l-9 5-9-5V7z"/></svg><span class="lbl">Base</span></a>
-<a href="ro-2-tapin.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #A3A9B6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M4 11a2 2 0 0 1 0 2"/></svg><span class="lbl">Tap in</span></a>
-<a href="ro-3-mission.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #FF5B2E; border-top: 2px solid #FF5B2E"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Missions</span></a>
-<a href="ro-5-rewards.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #A3A9B6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 12 12 21 4 12z"/></svg><span class="lbl">Rewards</span></a>
+</sc-if>
+<sc-if value="{{board}}" hint-placeholder-val="{{false}}">
+<header>
+<div class="top"><span class="lbl" style="color:#4CD7E6">Gantry Lift / Boarding</span><span class="lbl ch pts">&#9670; 350</span></div>
+<h1 class="dsp">Phones away</h1>
+</header>
+<div class="stripe" aria-hidden="true" style="--s:#4CD7E6"></div>
+<main>
+<div class="board">
+<svg aria-hidden="true" width="120" height="150" viewBox="0 0 120 150"><rect x="8" y="4" width="104" height="142" fill="none" stroke="#23707A" stroke-width="2" stroke-dasharray="4 6"/><g class="lift"><rect x="30" y="50" width="60" height="50" fill="#4CD7E6"/><path d="M42 50V40h36v10" fill="none" stroke="#4CD7E6" stroke-width="4"/><rect x="40" y="62" width="40" height="12" fill="#0B0D12"/></g></svg>
+<span class="lbl" style="color:#4CD7E6">All 3 quests cleared before boarding</span>
+<span class="dsp" style="font-size:40px;line-height:1">+350</span>
+<span style="font-size:14px;color:#A3A9B6">300 from quests, 50 for your first tap</span>
+<p style="margin:0;font-size:15px;line-height:1.5;max-width:300px">Recruit Ops goes quiet for the whole ride. No alerts, no prompts. Enjoy the drop.</p>
+</div>
+<a href="ro-4-debrief.html" class="ch cta go"><span class="dsp">Ride's over: debrief</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+</main>
+</sc-if>
+<nav class="tabs" aria-label="Recruit Ops">
+<a href="ro-1-base.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/></svg><span class="lbl">Base</span></a>
+<a href="ro-2-tapin.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M4 11a2 2 0 0 1 0 2"/></svg><span class="lbl">Tap in</span></a>
+<a href="ro-3-mission.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Quests</span></a>
+<a href="ro-5-rewards.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 20 12 12 21 4 12z"/></svg><span class="lbl">Rewards</span></a>
 </nav>
 </div>
 </template>
 <script src="dc.js"></script>
-<script>window.__EXT={};
-
+<script>
+const Q = [
+  { zone: 'Quest zone 1: The Collection', where: 'Lobby, the Collector\u2019s display cases', title: 'Find Cosmo',
+    prompt: 'Cosmo the Spacedog has his own case in the Collector\u2019s lobby. What\u2019s on the floor by his feet?',
+    look: 'Look for a dog in a space suit', clue: 'paw', right: 'a',
+    opts: [['a', 'A torn-up stuffed raccoon'], ['b', 'A Walkman'], ['c', 'A golden apple']],
+    fact: 'A chewed-up raccoon. Somebody isn\u2019t a Rocket fan.' },
+  { zone: 'Quest zone 2: The Collector\u2019s office', where: 'The pre-show room, before the lifts', title: 'Rocket\u2019s plan',
+    prompt: 'Rocket breaks in through the vent with a plan to free his friends. What did he take from Peter Quill?',
+    look: 'Watch the vent by the exit door', clue: 'vent', right: 'b',
+    opts: [['a', 'Peter\u2019s helmet'], ['b', 'Peter\u2019s Walkman'], ['c', 'Peter\u2019s jacket']],
+    fact: 'The Walkman. Rocket needs the music for the breakout.' },
+  { zone: 'Quest zone 3: Stairs to the Gantry Lift', where: 'Lower queue, on the way down', title: 'Feeding time',
+    prompt: 'On the way down, the Collector keeps food for his specimens. Find the chow for the little critter Peter kicked in the first movie.',
+    look: 'Look for buckets labeled by species', clue: 'can', right: 'c',
+    opts: [['a', 'Abilisk'], ['b', 'Chitauri'], ['c', 'Orloni']],
+    fact: 'Orloni chow. Peter still owes that space rat an apology.' }
+];
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { picked: 'b' }; }
+  constructor(p) { super(p); this.state = { q: 0, pick: null, bad: null, ok: false, board: false, audio: false }; }
   renderVals() {
-    const opts = [
-      { id: 'a', k: 'A', t: 'The striped egg' },
-      { id: 'b', k: 'B', t: 'The sealed canister' },
-      { id: 'c', k: 'C', t: 'The golden idol' }
-    ];
-    const picked = this.state.picked;
+    const s = this.state, q = Q[s.q];
+    const cleared = s.q + (s.ok ? 1 : 0);
+    setTimeout(() => { try { if (window.parent !== window) window.parent.postMessage({ ro: 'q', q: s.q, ok: s.ok, board: s.board }, '*'); } catch (e) {} }, 0);
+    const answers = q.opts.map((o) => {
+      const on = s.pick === o[0], isBad = s.bad === o[0], won = s.ok && o[0] === q.right;
+      return {
+        k: o[0].toUpperCase(), t: o[1], on: on ? 'true' : 'false',
+        bg: won ? '#4CD7E6' : isBad ? '#3A1A16' : on ? '#FF5B2E' : '#151922',
+        fg: won || on ? '#0B0D12' : isBad ? '#FF8A6B' : '#F5F3EE',
+        mark: won ? 'Yes' : isBad ? 'No' : '', cls: isBad ? 'bad' : '',
+        pick: () => { if (!s.ok) this.setState({ pick: o[0], bad: null }); }
+      };
+    });
+    const seg = (i) => (i < cleared ? '#4CD7E6' : i === s.q ? '#FF5B2E' : '#1E2330');
+    const last = s.q === Q.length - 1;
     return {
-      answers: opts.map((o) => {
-        const on = o.id === picked;
-        return Object.assign({}, o, {
-          on: on ? 'true' : 'false',
-          bg: on ? '#FF5B2E' : '#151922',
-          fg: on ? '#0B0D12' : '#F5F3EE',
-          pick: () => this.setState({ picked: o.id })
-        });
-      }),
-      lockLabel: picked ? 'Lock answer' : 'Pick an answer'
+      play: !s.board, board: s.board, ask: !s.ok, ok: s.ok,
+      num: '0' + (s.q + 1), pts: 50 + cleared * 100, title: q.title, zone: q.zone, where: q.where,
+      prompt: q.prompt, look: s.audio ? 'Playing the audio clue' : q.look, cPaw: q.clue === 'paw', cVent: q.clue === 'vent', cCan: q.clue === 'can', answers,
+      s1: seg(0), s2: seg(1), s3: seg(2),
+      msg: s.bad ? 'Not that one. Look again and pick another.' : '',
+      audioOn: s.audio, audioLabel: s.audio ? 'Audio clue playing. Tap to stop' : 'Can\u2019t see it from here? Hear the clue instead',
+      toggleAudio: () => this.setState({ audio: !s.audio }),
+      lockLabel: s.pick ? 'Lock answer' : 'Pick an answer', lockCls: s.pick ? 'go' : 'off',
+      lock: () => { if (!s.pick) return; if (s.pick === q.right) { this.setState({ ok: true, audio: false }); setTimeout(() => { const m = document.querySelector('.scr>main'); if (m) m.scrollTo({ top: m.scrollHeight, behavior: 'smooth' }); }, 60); } else this.setState({ bad: s.pick, pick: null }); },
+      fact: q.fact,
+      nextLabel: last ? 'Board the ride' : 'Next: ' + (s.q === 0 ? 'the office' : 'the stairs'),
+      next: () => { const m = document.querySelector('.scr>main'); if (m) m.scrollTop = 0; if (last) this.setState({ board: true }); else this.setState({ q: s.q + 1, pick: null, bad: null, ok: false, audio: false }); }
     };
   }
 }
+dcBoot(Component, {});
 
-dcBoot(Component,{});
 </script>
 </body>
 </html>

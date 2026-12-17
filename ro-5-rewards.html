@@ -3,124 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recruit Ops · Rewards · Quin Richards</title>
-<meta name="description" content="Quin Richards, UX and game designer.">
-<meta property="og:title" content="Recruit Ops · Rewards · Quin Richards">
-<meta property="og:description" content="Quin Richards, UX and game designer.">
+<title>Recruit Ops: Rewards | Quin Richards</title>
+<meta name="description" content="Recruit Ops prototype by Quin Richards, UX and game designer.">
+<meta property="og:title" content="Recruit Ops: Rewards | Quin Richards">
+<meta property="og:description" content="Recruit Ops prototype by Quin Richards, UX and game designer.">
 <meta property="og:image" content="assets/0f172df78bd08b3962814cffe69580f5.jpg">
-<meta name="theme-color" content="#0d1a13">
+<meta name="theme-color" content="#0B0D12">
 <link rel="icon" type="image/svg+xml" href="assets/q-logo.svg">
 <link rel="apple-touch-icon" href="assets/q-logo-touch.png">
-
+<script>if (window.self !== window.top) document.documentElement.classList.add('emb');</script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0B0D12}
-a{color:#FFC145}a:hover{color:#F5F3EE}
+html,body{background:#0B0D12}
+body{margin:0;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+html.emb body{padding:0;min-height:0;overflow:hidden}
+a{color:#FFC145}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
 a:focus-visible,button:focus-visible{outline:2px solid #F5F3EE;outline-offset:2px}
 .ch{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .dsp{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-</style>
+.scr{width:390px;height:844px;background:#0B0D12;color:#F5F3EE;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scr>header{padding:20px 20px 14px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pts{padding:7px 12px;background:rgba(255,193,69,.12);color:#FFC145;font-size:13px}
+.scr h1{margin:0;font-size:34px;line-height:1}
+.stripe{height:3px;flex:none;background:repeating-linear-gradient(135deg,var(--s,#FF5B2E) 0 6px,transparent 6px 12px);background-size:17px 3px;animation:stripe 1.6s linear infinite}
+@keyframes stripe{to{background-position:17px 0}}
+.scr>main{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.scr>main::-webkit-scrollbar{display:none}
+.scr>main>*{flex-shrink:0}
+.cta{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px;border:0;width:100%;box-sizing:border-box;background:#F5F3EE;color:#0B0D12}
+.cta .dsp{font-size:17px}
+.cta.off{background:#1E2330;color:#6B7280;cursor:default}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid rgba(245,243,238,.18);color:#F5F3EE;text-decoration:none;font-size:14px;font-weight:500;background:transparent;width:100%;box-sizing:border-box}
+.go .arr{display:inline-block;animation:nudge 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
+.go{position:relative;overflow:hidden;isolation:isolate}
+.go::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 2.8s ease-in-out infinite 1s}
+@keyframes sheen{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.card{background:#151922;padding:14px}
+.muted{color:#A3A9B6}
+nav.tabs{height:76px;flex:none;background:#11141A;border-top:1px solid rgba(245,243,238,.10);display:flex}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#A3A9B6;border-top:2px solid transparent;transition:color .2s}
+nav.tabs a[aria-current]{color:#FF5B2E;border-top-color:#FF5B2E}
+.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#root>.scr{animation:scrin .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scrin{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@media (max-width:600px){body{padding:0}#root{width:100%}.scr{width:100vw;height:100vh;height:100dvh}.scr>main{overflow-y:auto;-webkit-overflow-scrolling:touch}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-<style>body{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0;box-sizing:border-box}</style>
+.tab{flex:1;padding:10px 4px 12px;background:transparent;border:0;border-bottom:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color .2s,border-color .2s}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:0;text-align:left;transition:background .18s,color .18s,transform .18s}
+.item:active{transform:scale(.98)}
+.list{display:flex;flex-direction:column;gap:8px}
+.list>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.list>*:nth-child(2){animation-delay:.05s}.list>*:nth-child(3){animation-delay:.1s}
+
+</style>
 </head>
 <body>
 <div id="root"></div>
 <template id="dc-template">
-<div style="width: 390px; height: 844px; background: #0B0D12; color: #F5F3EE; font-family: 'IBM Plex Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
-
-<header style="padding: 20px 20px 14px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl" style="color: #A3A9B6">Spend your points</span><span class="lbl ch" style="padding: 7px 12px; background: rgba(255,193,69,0.12); color: #FFC145; font-size: 13px">◆ 1,550</span></div>
-<h1 class="dsp" style="margin: 0; font-size: 34px; line-height: 1">Rewards</h1>
+<div class="scr">
+<header>
+<div class="top"><span class="lbl muted">Spend your points</span><span class="lbl ch pts">&#9670; 350</span></div>
+<h1 class="dsp">Rewards</h1>
 </header>
-
-<main style="flex: 1; overflow: hidden; padding: 4px 20px 18px; display: flex; flex-direction: column; gap: 14px">
-<div role="tablist" aria-label="Reward type" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(245,243,238,0.10)">
+<main>
+<div role="tablist" aria-label="Reward type" style="display:flex;border-bottom:1px solid rgba(245,243,238,.10)">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-<button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="all: unset; cursor: pointer; min-height: 52px; display: flex; flex-direction: column; justify-content: center; gap: 2px; border-bottom: 3px solid {{t.bar}}">
-<span class="dsp" style="font-size: 14px; color: {{t.c}}">{{t.name}}</span>
-<span class="lbl" style="font-size: 10px; color: #A3A9B6">{{t.kind}}</span>
-</button>
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" class="tab" style="color:{{t.c}};border-bottom-color:{{t.bar}}"><span class="dsp" style="font-size:14px">{{t.name}}</span><span class="lbl" style="font-size:10px">{{t.kind}}</span></button>
 </sc-for>
 </div>
-
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #A3A9B6">{{blurb}}</p>
-
-<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3A9B6">{{blurb}}</p>
+<div class="list" data-k="{{tabKey}}">
 <sc-for list="{{items}}" as="i" hint-placeholder-count="3">
-<button onClick="{{i.pick}}" aria-pressed="{{i.on}}" class="ch" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: {{i.bg}}; color: {{i.fg}}; opacity: {{i.op}}">
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{i.t}}</span><span style="display: block; font-size: 12px; opacity: .8">{{i.d}}</span></span>
-<span class="lbl" style="font-size: 14px; white-space: nowrap">{{i.cost}}</span>
+<button type="button" onClick="{{i.pick}}" aria-pressed="{{i.on}}" aria-disabled="{{i.dis}}" class="ch item" style="background:{{i.bg}};color:{{i.fg}};opacity:{{i.op}}">
+<span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-weight:600;font-size:15px">{{i.t}}</span><span style="font-size:13px;opacity:.75">{{i.d}}</span></span>
+<span class="lbl" style="font-size:13px">{{i.cost}}</span>
 </button>
 </sc-for>
 </div>
-
-<a href="ro-6-redeem.html" class="ch" style="margin-top: auto; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #F5F3EE; color: #0B0D12; text-decoration: none"><span class="dsp" style="font-size: 16px">{{cta}}</span><span aria-hidden="true">→</span></a>
+<sc-if value="{{has}}" hint-placeholder-val="{{false}}"><a href="{{href}}" class="ch cta go" style="margin-top:auto"><span class="dsp">{{cta}}</span><span class="arr" aria-hidden="true">&rarr;</span></a></sc-if>
+<sc-if value="{{none}}" hint-placeholder-val="{{true}}"><span class="ch cta off" style="margin-top:auto" aria-disabled="true"><span class="dsp">Pick a reward</span><span aria-hidden="true">&rarr;</span></span></sc-if>
 </main>
-
-<nav aria-label="Recruit Ops" style="height: 76px; flex: none; background: #11141A; border-top: 1px solid rgba(245,243,238,0.10); display: flex">
-<a href="ro-1-base.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #A3A9B6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 21 7v10l-9 5-9-5V7z"/></svg><span class="lbl">Base</span></a>
-<a href="ro-2-tapin.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #A3A9B6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M4 11a2 2 0 0 1 0 2"/></svg><span class="lbl">Tap in</span></a>
-<a href="ro-3-mission.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #A3A9B6"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Missions</span></a>
-<a href="ro-5-rewards.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #FF5B2E; border-top: 2px solid #FF5B2E"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 12 12 21 4 12z"/></svg><span class="lbl">Rewards</span></a>
+<nav class="tabs" aria-label="Recruit Ops">
+<a href="ro-1-base.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/></svg><span class="lbl">Base</span></a>
+<a href="ro-2-tapin.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M4 11a2 2 0 0 1 0 2"/></svg><span class="lbl">Tap in</span></a>
+<a href="ro-3-mission.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span class="lbl">Quests</span></a>
+<a href="ro-5-rewards.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 20 12 12 21 4 12z"/></svg><span class="lbl">Rewards</span></a>
 </nav>
 </div>
 </template>
 <script src="dc.js"></script>
-<script>window.__EXT={};
-
+<script>
+const BAL = 350;
+const T = {
+  field: { name: 'Field gear', kind: 'Digital', c: '#4CD7E6', blurb: 'Shows up on your recruit card right away. Spend it today.' },
+  recon: { name: 'Recon', kind: 'Pins', c: '#FFC145', blurb: 'Enamel pins you can only earn, never buy. Pick up at the campus kiosk.' },
+  priority: { name: 'Priority', kind: 'In person', c: '#FF5B2E', blurb: 'Real moments in the land. Worth saving for across visits.' }
+};
+const I = {
+  field: [
+    { id: 'f1', t: 'Campus profile frame', d: 'An animated border for your recruit card', cost: 150 },
+    { id: 'f2', t: 'Holo recruit avatar', d: 'Profile picture, series 1', cost: 250 },
+    { id: 'f3', t: 'Mission: BREAKOUT! badge', d: 'Goes on your recruit card', cost: 300 }
+  ],
+  recon: [
+    { id: 'p1', t: 'Recruit Ops pin, series 1', d: 'Enamel, earned only', cost: 600 },
+    { id: 'p2', t: 'Mission: BREAKOUT! pin', d: 'Clear the ride\u2019s quests on 3 visits', cost: 900 },
+    { id: 'p3', t: 'Full campus pin set', d: 'Every attraction cleared', cost: 1500 }
+  ],
+  priority: [
+    { id: 'h2', t: 'Priority return time', d: 'One return time for your group', cost: 2000 },
+    { id: 'h1', t: 'Hero mini-mission', d: 'In person, with a hero', cost: 2500 }
+  ]
+};
+const fmt = (n) => n.toLocaleString('en-US');
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'recon', item: 'pin1' }; }
+  constructor(p) { super(p); this.state = { tab: 'field', item: null }; }
   renderVals() {
-    const T = {
-      field: { name: 'Field gear', kind: 'Digital', c: '#4CD7E6', blurb: 'Shows up on your recruit profile right away. About one ride.' },
-      recon: { name: 'Recon', kind: 'Pins', c: '#FFC145', blurb: 'Enamel pins you can only earn, never buy. Pick up at the campus kiosk.' },
-      priority: { name: 'Priority', kind: 'In person', c: '#FF5B2E', blurb: 'Moments in the land itself. Built for return visits.' }
-    };
-    const I = {
-      field: [
-        { id: 'f1', t: 'Campus profile frame', d: 'Animated border for your profile picture', cost: '150' },
-        { id: 'f2', t: 'Holo recruit avatar', d: 'Profile picture, series 1', cost: '250' },
-        { id: 'f3', t: 'Mission: Breakout badge', d: 'Shows on your recruit card', cost: '300' }
-      ],
-      recon: [
-        { id: 'pin1', t: 'Recruit Ops pin · Series 1', d: 'Enamel pin, earned only', cost: '600' },
-        { id: 'pin2', t: 'Mission: Breakout pin', d: 'Clear all 3 queue missions first', cost: '900' },
-        { id: 'pin3', t: 'Full campus pin set', d: 'Needs every attraction cleared', cost: '1,500', locked: true }
-      ],
-      priority: [
-        { id: 'p1', t: 'Hero mini-mission', d: 'In person with a hero. Save across visits.', cost: '2,500', locked: true },
-        { id: 'p2', t: 'Priority return time', d: 'One return time. Save across visits.', cost: '2,000', locked: true }
-      ]
-    };
     const tab = this.state.tab, cur = T[tab];
     const items = I[tab].map((i) => {
-      const on = i.id === this.state.item;
-      return Object.assign({}, i, {
-        on: on ? 'true' : 'false',
-        bg: on ? cur.c : '#151922',
-        fg: on ? '#0B0D12' : '#F5F3EE',
-        op: i.locked ? '0.45' : '1',
-        pick: () => { if (!i.locked) this.setState({ item: i.id }); }
-      });
+      const can = i.cost <= BAL, on = i.id === this.state.item;
+      return {
+        t: i.t, d: can ? i.d : 'Locked. ' + fmt(i.cost - BAL) + ' more to go',
+        cost: fmt(i.cost), on: on ? 'true' : 'false', dis: can ? 'false' : 'true',
+        bg: on ? cur.c : '#151922', fg: on ? '#0B0D12' : '#F5F3EE', op: can ? '1' : '0.5',
+        pick: () => { if (can) this.setState({ item: i.id }); }
+      };
     });
     const sel = I[tab].find((i) => i.id === this.state.item);
     return {
+      tabKey: tab,
       tabs: Object.keys(T).map((k) => ({
-        name: T[k].name, kind: T[k].kind,
-        on: k === tab ? 'true' : 'false',
-        bar: k === tab ? T[k].c : 'transparent',
-        c: k === tab ? '#F5F3EE' : '#A3A9B6',
+        name: T[k].name, kind: T[k].kind, on: k === tab ? 'true' : 'false',
+        bar: k === tab ? T[k].c : 'transparent', c: k === tab ? '#F5F3EE' : '#A3A9B6',
         pick: () => this.setState({ tab: k, item: null })
       })),
-      blurb: cur.blurb,
-      items,
-      cta: sel ? 'Redeem · ' + sel.cost + ' pts' : 'Pick a reward'
+      blurb: cur.blurb, items,
+      has: !!sel, none: !sel,
+      href: sel ? 'ro-6-redeem.html?r=' + sel.id : '#',
+      cta: sel ? 'Redeem for ' + fmt(sel.cost) : ''
     };
   }
 }
-
-dcBoot(Component,{});
+dcBoot(Component, {});
 </script>
 </body>
 </html>
